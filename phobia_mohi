@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وهم‌نامه | دانشنامه فوبیاهای عجیب</title>
+<meta name="description" content="سفری به دنیای فوبیاهای عجیب و کمتر شناخته‌شده؛ از ترس سوراخ‌ها تا ترس از دلقک‌ها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b0910'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ffb3d1'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%230b0910'/%3E%3C/svg%3E">
+
+<style>
+/* ==========================================================================
+   0. Design tokens
+   ========================================================================== */
+:root{
+  --bg:            #0b0910;
+  --bg-alt:        #130f18;
+  --surface:       #1b1420;
+  --surface-2:     #221928;
+  --pink:          #ffb3d1;
+  --pink-soft:     #ffd6e6;
+  --pink-deep:     #ff6fa5;
+  --pink-glow:     rgba(255,111,165,.35);
+  --violet:        #8b6bd1;
+  --text:          #f6eef4;
+  --text-muted:    #a99bab;
+  --text-faint:    #776b7c;
+  --border:        rgba(255,179,209,.14);
+  --border-strong: rgba(255,179,209,.32);
+  --shadow:        0 20px 60px -20px rgba(0,0,0,.7);
+  --radius:        18px;
+  --radius-sm:     10px;
+  --font-display:  'Lalezar', 'Vazirmatn', sans-serif;
+  --font-body:     'Vazirmatn', sans-serif;
+  --ease:          cubic-bezier(.22,.9,.32,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-weight:400;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+button{ font-family:inherit; cursor:pointer; }
+
+/* subtle grain overlay for atmosphere */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:.05;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.container{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  letter-spacing:.04em;
+  color:var(--pink);
+  background:rgba(255,179,209,.08);
+  border:1px solid var(--border);
+  padding:6px 16px;
+  border-radius:99px;
+  margin-bottom:18px;
+}
+.eyebrow::before{ content:"◆"; font-size:.6rem; color:var(--pink-deep); }
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:400;
+  line-height:1.35;
+  margin:0 0 16px;
+}
+h2{ font-size:clamp(1.9rem, 4vw, 2.7rem); color:var(--pink-soft); }
+h3{ font-size:1.35rem; }
+p{ color:var(--text-muted); margin:0 0 14px; }
+
+.section{ padding:110px 0; position:relative; }
+.section-head{ max-width:640px; margin-bottom:56px; }
+.section-head.center{ margin-inline:auto; text-align:center; }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 30px;
+  border-radius:99px;
+  font-weight:600;
+  font-size:.98rem;
+  border:1px solid transparent;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color:#1a0d14;
+  box-shadow:0 10px 30px -8px var(--pink-glow);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 40px -8px var(--pink-glow); }
+.btn-ghost{
+  border-color:var(--border-strong);
+  color:var(--pink-soft);
+}
+.btn-ghost:hover{ background:rgba(255,179,209,.08); border-color:var(--pink); }
+
+/* ==========================================================================
+   1. Navigation
+   ========================================================================== */
+.nav{
+  position:fixed; top:0; inset-inline:0; z-index:1000;
+  padding:20px 0;
+  transition:background .4s var(--ease), padding .4s var(--ease), border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(11,9,16,.85);
+  backdrop-filter:blur(14px);
+  padding:14px 0;
+  border-color:var(--border);
+}
+.nav .container{ display:flex; align-items:center; justify-content:space-between; }
+.brand{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:1.4rem; color:var(--pink-soft); }
+.brand-mark{ width:34px; height:34px; flex:none; }
+.nav-links{ display:flex; align-items:center; gap:36px; }
+.nav-links a{
+  font-size:.95rem; color:var(--text-muted);
+  position:relative; padding:4px 0;
+  transition:color .3s;
+}
+.nav-links a::after{
+  content:""; position:absolute; right:0; bottom:0; width:0; height:1px;
+  background:var(--pink); transition:width .3s var(--ease);
+}
+.nav-links a:hover{ color:var(--pink-soft); }
+.nav-links a:hover::after{ width:100%; }
+.nav-cta{ display:flex; align-items:center; }
+.nav-burger{
+  display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px;
+}
+.nav-burger span{ width:24px; height:2px; background:var(--pink-soft); border-radius:2px; transition:transform .3s, opacity .3s; }
+.nav-burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2){ opacity:0; }
+.nav-burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* ==========================================================================
+   2. Hero
+   ========================================================================== */
+.hero{
+  min-height:100svh;
+  display:flex; align-items:center;
+  position:relative;
+  padding-top:120px;
+  overflow:hidden;
+  background:
+    radial-gradient(60% 50% at 82% 12%, rgba(255,111,165,.22), transparent 60%),
+    radial-gradient(50% 45% at 10% 85%, rgba(139,107,209,.20), transparent 60%),
+    var(--bg);
+}
+.hero-glow{
+  position:absolute; width:520px; height:520px; border-radius:50%;
+  background:radial-gradient(circle, var(--pink-glow), transparent 70%);
+  filter:blur(30px); top:-160px; left:-120px; opacity:.7; pointer-events:none;
+}
+.hero-emoji{
+  position:absolute; font-size:2rem; opacity:.55; filter:drop-shadow(0 0 12px rgba(255,111,165,.35));
+  animation:floaty 7s ease-in-out infinite;
+  user-select:none;
+}
+@keyframes floaty{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%{ transform:translateY(-22px) rotate(6deg); }
+}
+.hero-content{ position:relative; z-index:2; max-width:760px; }
+.hero h1{
+  font-size:clamp(2.4rem, 6.4vw, 4.6rem);
+  color:var(--pink-soft);
+  text-shadow:0 0 40px rgba(255,111,165,.25);
+  margin-bottom:22px;
+}
+.hero h1 span{ color:var(--pink-deep); }
+.hero p.lead{
+  font-size:1.15rem; color:var(--text-muted); max-width:560px; margin-bottom:38px;
+}
+.hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:70px; }
+.hero-stats{ display:flex; gap:44px; flex-wrap:wrap; }
+.hero-stat b{ display:block; font-family:var(--font-display); font-size:2rem; color:var(--pink); }
+.hero-stat span{ font-size:.85rem; color:var(--text-faint); }
+
+.scroll-cue{
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:var(--text-faint); font-size:.78rem; z-index:2;
+}
+.scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--pink), transparent); animation:pulse-line 2s ease-in-out infinite; }
+@keyframes pulse-line{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+/* ==========================================================================
+   3. Intro
+   ========================================================================== */
+.intro-grid{
+  display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center;
+}
+.intro-art{
+  position:relative; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+}
+.intro-art svg{ width:100%; height:100%; }
+.intro-text p{ font-size:1.02rem; }
+.intro-points{ display:grid; gap:18px; margin-top:28px; }
+.intro-point{ display:flex; gap:14px; align-items:flex-start; }
+.intro-point .dot{
+  flex:none; width:38px; height:38px; border-radius:11px;
+  background:rgba(255,179,209,.09); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; color:var(--pink); font-size:1.05rem;
+}
+.intro-point strong{ display:block; color:var(--pink-soft); margin-bottom:2px; font-weight:600; }
+.intro-point p{ margin:0; font-size:.92rem; }
+
+/* ==========================================================================
+   4. Phobia cards
+   ========================================================================== */
+.card-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;
+}
+.p-card{
+  position:relative;
+  background:linear-gradient(165deg, var(--surface), var(--surface-2));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:30px 26px;
+  overflow:hidden;
+  transition:transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease);
+  transform-style:preserve-3d;
+}
+.p-card::before{
+  content:"";
+  position:absolute; inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(135deg, var(--pink), transparent 40%);
+  opacity:0; transition:opacity .4s;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  pointer-events:none;
+}
+.p-card::after{
+  content:"";
+  position:absolute; top:-40%; right:-30%; width:220px; height:220px; border-radius:50%;
+  background:radial-gradient(circle, var(--pink-glow), transparent 70%);
+  opacity:0; transition:opacity .5s var(--ease);
+  pointer-events:none;
+}
+.p-card:hover, .p-card.active{
+  transform:translateY(-8px) rotateX(2deg);
+  border-color:var(--border-strong);
+  box-shadow:var(--shadow);
+}
+.p-card:hover::before, .p-card.active::before{ opacity:1; }
+.p-card:hover::after, .p-card.active::after{ opacity:1; }
+.p-card .icon{
+  font-size:2.1rem; margin-bottom:16px; display:inline-block;
+  filter:drop-shadow(0 6px 14px rgba(255,111,165,.3));
+  transition:transform .4s var(--ease);
+}
+.p-card:hover .icon{ transform:scale(1.12) rotate(-4deg); }
+.p-card .name-en{
+  display:block; font-size:.72rem; letter-spacing:.08em; color:var(--text-faint); margin-bottom:6px;
+}
+.p-card h3{ color:var(--pink-soft); margin-bottom:10px; }
+.p-card p{ font-size:.92rem; margin-bottom:0; }
+.p-card .tag{
+  position:absolute; top:26px; left:26px;
+  font-size:.68rem; color:var(--pink-deep);
+  border:1px solid var(--border-strong); border-radius:99px; padding:4px 12px;
+}
+
+/* ==========================================================================
+   5. Gallery
+   ========================================================================== */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  grid-auto-rows:160px;
+  gap:18px;
+}
+.g-item{
+  position:relative; border-radius:var(--radius-sm); overflow:hidden;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:transform .5s var(--ease), border-color .4s;
+}
+.g-item:hover{ transform:scale(1.03); border-color:var(--pink); z-index:2; }
+.g-item svg{ width:100%; height:100%; }
+.g-item:nth-child(1){ grid-column:span 2; grid-row:span 2; }
+.g-item:nth-child(4){ grid-column:span 2; }
+.g-item .g-label{
+  position:absolute; inset-inline:0; bottom:0; padding:12px 14px;
+  background:linear-gradient(to top, rgba(11,9,16,.9), transparent);
+  font-size:.82rem; color:var(--pink-soft); opacity:0; transform:translateY(6px);
+  transition:opacity .35s, transform .35s;
+}
+.g-item:hover .g-label{ opacity:1; transform:translateY(0); }
+
+/* ==========================================================================
+   6. Facts
+   ========================================================================== */
+.facts-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;
+}
+.fact-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:28px 26px; position:relative;
+}
+.fact-card b{
+  display:block; font-family:var(--font-display); font-size:2.1rem; color:var(--pink); margin-bottom:8px;
+}
+.fact-card p{ font-size:.9rem; margin:0; }
+
+/* ==========================================================================
+   7. FAQ
+   ========================================================================== */
+.faq-list{ max-width:760px; margin:0 auto; display:grid; gap:14px; }
+.faq-item{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
+  overflow:hidden;
+}
+.faq-q{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  background:none; border:none; color:var(--pink-soft); text-align:right;
+  padding:20px 24px; font-size:1rem; font-weight:600; font-family:inherit;
+}
+.faq-q .plus{
+  flex:none; width:26px; height:26px; border-radius:50%; border:1px solid var(--border-strong);
+  display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--pink);
+  transition:transform .35s var(--ease), background .3s;
+}
+.faq-item.open .faq-q .plus{ transform:rotate(45deg); background:rgba(255,179,209,.1); }
+.faq-a{
+  max-height:0; overflow:hidden; transition:max-height .45s var(--ease);
+  padding:0 24px;
+}
+.faq-a p{ padding-bottom:20px; margin:0; font-size:.94rem; }
+.faq-item.open .faq-a{ max-height:220px; }
+
+/* ==========================================================================
+   8. Contact
+   ========================================================================== */
+.contact-wrap{
+  display:grid; grid-template-columns:.85fr 1.15fr; gap:50px;
+  background:linear-gradient(165deg, var(--surface), var(--bg-alt));
+  border:1px solid var(--border); border-radius:24px; padding:52px;
+}
+.contact-info h3{ color:var(--pink-soft); }
+.contact-info p{ font-size:.95rem; }
+.contact-list{ display:grid; gap:16px; margin-top:24px; }
+.contact-list li{ display:flex; gap:12px; align-items:center; font-size:.92rem; color:var(--text-muted); }
+.contact-list .ic{
+  width:38px; height:38px; border-radius:10px; background:rgba(255,179,209,.08); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; color:var(--pink); flex:none;
+}
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.form-grid .full{ grid-column:1 / -1; }
+.field label{ display:block; font-size:.85rem; color:var(--text-muted); margin-bottom:8px; }
+.field input, .field textarea{
+  width:100%; background:rgba(255,255,255,.03); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:13px 16px; color:var(--text); font-family:inherit; font-size:.95rem;
+  transition:border-color .3s, background .3s;
+}
+.field input:focus, .field textarea:focus{
+  outline:none; border-color:var(--pink); background:rgba(255,255,255,.05);
+}
+.field textarea{ resize:vertical; min-height:110px; }
+.form-msg{
+  margin-top:16px; font-size:.9rem; color:var(--pink-soft);
+  opacity:0; transform:translateY(-6px); transition:opacity .4s, transform .4s;
+}
+.form-msg.show{ opacity:1; transform:translateY(0); }
+
+/* ==========================================================================
+   9. Footer
+   ========================================================================== */
+.site-footer{
+  border-top:1px solid var(--border);
+  padding:56px 0 28px;
+  background:var(--bg-alt);
+}
+.footer-top{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;
+  padding-bottom:36px; margin-bottom:24px; border-bottom:1px solid var(--border);
+}
+.footer-links{ display:flex; gap:48px; flex-wrap:wrap; }
+.footer-col h4{ color:var(--pink-soft); font-size:.9rem; margin-bottom:14px; font-weight:600; }
+.footer-col a{ display:block; font-size:.88rem; color:var(--text-muted); margin-bottom:10px; transition:color .3s; }
+.footer-col a:hover{ color:var(--pink); }
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.footer-bottom p{ margin:0; font-size:.8rem; color:var(--text-faint); }
+.socials{ display:flex; gap:10px; }
+.socials a{
+  width:36px; height:36px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; color:var(--pink); transition:border-color .3s, transform .3s;
+}
+.socials a:hover{ border-color:var(--pink); transform:translateY(-3px); }
+
+/* ==========================================================================
+   10. Reveal-on-scroll
+   ========================================================================== */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+
+/* ==========================================================================
+   11. Responsive
+   ========================================================================== */
+@media (max-width:980px){
+  .card-grid{ grid-template-columns:repeat(2, 1fr); }
+  .facts-grid{ grid-template-columns:repeat(2, 1fr); }
+  .intro-grid{ grid-template-columns:1fr; gap:40px; }
+  .intro-art{ max-width:320px; margin:0 auto; }
+  .contact-wrap{ grid-template-columns:1fr; padding:36px 26px; }
+  .gallery-grid{ grid-template-columns:repeat(3, 1fr); grid-auto-rows:130px; }
+}
+@media (max-width:720px){
+  .nav-links{
+    position:fixed; top:64px; inset-inline:16px; background:rgba(19,15,24,.97);
+    border:1px solid var(--border); border-radius:var(--radius);
+    flex-direction:column; align-items:flex-start; gap:6px; padding:18px;
+    transform:translateY(-14px); opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+    backdrop-filter:blur(16px);
+  }
+  .nav-links.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+  .nav-links a{ width:100%; padding:10px 6px; }
+  .nav-cta{ display:none; }
+  .nav-burger{ display:flex; }
+  .section{ padding:74px 0; }
+  .card-grid{ grid-template-columns:1fr; }
+  .facts-grid{ grid-template-columns:1fr; }
+  .gallery-grid{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:120px; }
+  .g-item:nth-child(1){ grid-column:span 2; grid-row:span 1; }
+  .form-grid{ grid-template-columns:1fr; }
+  .hero-stats{ gap:28px; }
+  .footer-top{ flex-direction:column; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="siteNav">
+  <div class="container">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1b1420" stroke="#ffb3d1" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="#ffb3d1"/><circle cx="50" cy="50" r="8" fill="#0b0910"/></svg>
+      وهم‌نامه
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" class="nl-link">خانه</a>
+      <a href="#intro" class="nl-link">فوبیا چیست؟</a>
+      <a href="#types" class="nl-link">فوبیاهای عجیب</a>
+      <a href="#gallery" class="nl-link">گالری</a>
+      <a href="#facts" class="nl-link">حقایق</a>
+      <a href="#faq" class="nl-link">سوالات متداول</a>
+    </nav>
+    <div class="nav-cta"><a href="#contact" class="btn btn-primary">تماس با ما</a></div>
+    <button class="nav-burger" id="navBurger" aria-label="باز کردن منو"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <div class="hero-glow"></div>
+  <span class="hero-emoji" style="top:18%; right:8%; animation-delay:0s;">👁️</span>
+  <span class="hero-emoji" style="top:64%; right:16%; animation-delay:1.2s; font-size:1.6rem;">🕷️</span>
+  <span class="hero-emoji" style="top:30%; right:24%; animation-delay:2.4s; font-size:1.4rem;">🎈</span>
+  <span class="hero-emoji" style="top:76%; right:5%; animation-delay:.6s; font-size:1.7rem;">🤡</span>
+  <span class="hero-emoji" style="top:12%; right:38%; animation-delay:1.8s; font-size:1.3rem;">🌀</span>
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">دانشنامه فوبیاهای عجیب</div>
+      <h1>ذهن تو جایی‌ست که <span>ترس‌های عجیب</span> در آن زندگی می‌کنند</h1>
+      <p class="lead">از ترس سوراخ‌های ریز روی یک اسفنج تا وحشت از صدای ترکیدن یک بادکنک؛ در وهم‌نامه با فوبیاهایی آشنا می‌شوی که شاید تا امروز حتی اسمشان را هم نشنیده باشی.</p>
+      <div class="hero-actions">
+        <a href="#types" class="btn btn-primary">کشف فوبیاها ↓</a>
+        <a href="#intro" class="btn btn-ghost">فوبیا چیست؟</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>+400</b><span>فوبیای ثبت‌شده در جهان</span></div>
+        <div class="hero-stat"><b>18</b><span>فوبیای عجیب در این صفحه</span></div>
+        <div class="hero-stat"><b>٪9</b><span>شیوع فوبیای خاص در بزرگسالان</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>اسکرول کن</span><span class="line"></span></div>
+</section>
+
+<!-- ============================== INTRO ============================== -->
+<section class="section" id="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text reveal">
+        <div class="eyebrow">شناخت پایه</div>
+        <h2>فوبیا دقیقاً چیست؟</h2>
+        <p>فوبیا نوعی اختلال اضطرابی است که در آن فرد نسبت به یک شیء، موقعیت یا پدیدهٔ خاص، ترسی شدید، غیرمنطقی و پایدار تجربه می‌کند؛ ترسی که معمولاً با خطر واقعی آن پدیده هیچ تناسبی ندارد. برخلاف ترس‌های طبیعی که واکنشی گذرا به تهدید هستند، فوبیا می‌تواند هفته‌ها، ماه‌ها یا حتی سال‌ها در ذهن فرد باقی بماند و روی رفتار روزمرهٔ او اثر بگذارد.</p>
+        <p>پژوهشگران فوبیاها را عموماً در سه دستهٔ کلی جای می‌دهند: فوبیای خاص (ترس از یک شیء یا موقعیت مشخص)، فوبیای اجتماعی (ترس از قضاوت‌شدن در جمع) و آگورافوبیا (ترس از موقعیت‌هایی که فرار از آن‌ها دشوار است). آنچه در این صفحه می‌خوانید، عمدتاً در دستهٔ فوبیاهای خاص و کمتر شناخته‌شده جای می‌گیرد؛ فوبیاهایی عجیب که ریشه در تجربه‌های شخصی، فرهنگی یا حتی تکاملی دارند.</p>
+        <div class="intro-points">
+          <div class="intro-point"><div class="dot">۱</div><div><strong>ترس واقعی، دلیل نامعلوم</strong><p>اضطراب حاصل از فوبیا کاملاً واقعی است، حتی اگر منبع آن بی‌خطر باشد.</p></div></div>
+          <div class="intro-point"><div class="dot">۲</div><div><strong>واکنش بدن، نه فقط ذهن</strong><p>تپش قلب، تعریق و تنگی نفس از واکنش‌های رایج جسمی به محرک فوبیا هستند.</p></div></div>
+          <div class="intro-point"><div class="dot">۳</div><div><strong>قابل درمان</strong><p>اغلب فوبیاها با روش‌های شناخته‌شده روان‌شناسی به‌خوبی قابل مدیریت‌اند.</p></div></div>
+        </div>
+      </div>
+      <div class="intro-art reveal">
+        <svg viewBox="0 0 400 400" fill="none">
+          <defs>
+            <radialGradient id="brainGlow" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#ff6fa5" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#ff6fa5" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="brainStroke" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffd6e6"/>
+              <stop offset="100%" stop-color="#ff6fa5"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="180" fill="url(#brainGlow)"/>
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#2a1f2f" stroke-width="2"/>
+          <g stroke="url(#brainStroke)" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M120 190 q20 -60 80 -55 q10 -35 55 -20 q45 -10 55 30 q35 5 30 45 q25 20 5 55 q5 35 -35 40 q-15 30 -55 15 q-35 20 -60 -10 q-40 5 -45 -35 q-30 -10 -20 -45 q-25 -10 -10 -20z"/>
+            <path d="M155 175 q15 15 5 35" opacity=".7"/>
+            <path d="M195 160 q10 25 -5 45" opacity=".7"/>
+            <path d="M235 175 q15 10 10 35" opacity=".7"/>
+            <path d="M170 220 q20 10 45 0" opacity=".7"/>
+          </g>
+          <circle cx="140" cy="150" r="4" fill="#ffb3d1"/>
+          <circle cx="260" cy="170" r="3" fill="#ffb3d1"/>
+          <circle cx="180" cy="260" r="3.5" fill="#ffb3d1"/>
+          <circle cx="245" cy="240" r="2.5" fill="#ffb3d1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TYPES / CARDS ============================== -->
+<section class="section" id="types" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">۹ فوبیای عجیب</div>
+      <h2>فوبیاهایی که شاید باورشان نکنی</h2>
+      <p>برخی فوبیاها آن‌قدر خاص و کمیاب‌اند که شنیدنشان تعجب‌آور است. با این کارت‌ها آشنا شو و ببین ذهن انسان تا کجا می‌تواند از چیزهای پیش‌پاافتاده بترسد.</p>
+    </div>
+    <div class="card-grid">
+
+      <div class="p-card reveal">
+        <span class="tag">رایج‌ترین عجیب</span>
+        <span class="icon">🕳️</span>
+        <span class="name-en">Trypophobia</span>
+        <h3>ترایپوفوبیا</h3>
+        <p>ترس یا انزجار شدید از الگوهای متراکم سوراخ‌ها یا برجستگی‌های کوچک و نزدیک به هم؛ مانند لانهٔ زنبور، اسفنج حمام یا دانه‌های نیلوفر آبی. بسیاری این حس را نوعی واکنش تکاملی نسبت به علائم بیماری یا جانوران سمی می‌دانند.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="icon">🤡</span>
+        <span class="name-en">Coulrophobia</span>
+        <h3>کوروفوبیا</h3>
+        <p>ترس از دلقک‌ها، به‌ویژه آرایش غلیظ صورت و لبخند ثابتی که حالت واقعی چهره را پنهان می‌کند. ناتوانی در خواندن احساس واقعی پشت این نقاب، مغز را وارد حالت هشدار می‌کند.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="icon">🪆</span>
+        <span class="name-en">Pediophobia</span>
+        <h3>پدیوفوبیا</h3>
+        <p>ترس از عروسک‌ها، به‌خصوص عروسک‌هایی با چشمان بی‌حرکت و شبیه انسان. این فوبیا ریشه در پدیدهٔ روان‌شناختی «درهٔ شگفت‌آور» دارد؛ جایی که شباهت ناقص به انسان، حس آشنایی را به وحشت تبدیل می‌کند.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="tag">فوبیای دیجیتال</span>
+        <span class="icon">📵</span>
+        <span class="name-en">Nomophobia</span>
+        <h3>نوموفوبیا</h3>
+        <p>ترس از دور بودن از تلفن همراه یا از دست دادن ارتباط با آن؛ از «no-mobile-phone phobia». این فوبیا نسل جدیدی است که با گسترش زندگی دیجیتال، به‌سرعت در حال شیوع است.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="icon">🫧</span>
+        <span class="name-en">Omphalophobia</span>
+        <h3>اومفالوفوبیا</h3>
+        <p>ترس از ناف؛ چه ناف خود فرد و چه ناف دیگران. برخی مبتلایان حتی نمی‌توانند به ناف خود دست بزنند یا اجازه دهند کسی به آن نزدیک شود.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="icon">🎈</span>
+        <span class="name-en">Globophobia</span>
+        <h3>گلوبوفوبیا</h3>
+        <p>ترس از بادکنک‌ها، به‌خصوص لحظهٔ غیرقابل پیش‌بینی ترکیدن آن‌ها و صدای بلند ناگهانی‌اش. این فوبیا اغلب از یک خاطرهٔ ترسناک دوران کودکی سرچشمه می‌گیرد.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="icon">🧀</span>
+        <span class="name-en">Turophobia</span>
+        <h3>توروفوبیا</h3>
+        <p>ترس از پنیر؛ از بو و بافت گرفته تا حتی دیدن آن. برخی مبتلایان نسبت به فرایند تخمیر پنیر و ارتباط آن با فساد مواد غذایی واکنش انزجاری نشان می‌دهند.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="icon">💛</span>
+        <span class="name-en">Xanthophobia</span>
+        <h3>زانتوفوبیا</h3>
+        <p>ترس از رنگ زرد یا حتی کلمهٔ «زرد». این فوبیا می‌تواند به یک خاطرهٔ خاص، یا در فرهنگ‌هایی که زرد را نماد بیماری یا بدشانسی می‌دانند، ریشه داشته باشد.</p>
+      </div>
+
+      <div class="p-card reveal">
+        <span class="tag">عجیب‌ترین</span>
+        <span class="icon">🥜</span>
+        <span class="name-en">Arachibutyrophobia</span>
+        <h3>آراشیبوتیروفوبیا</h3>
+        <p>ترس از چسبیدن کرهٔ بادام‌زمینی به سقف دهان؛ یکی از عجیب‌ترین فوبیاهای ثبت‌شده در جهان که نام آن نیز به همان اندازه غریب است.</p>
+      </div>
+
+     <div class="p-card reveal">
+        <span class="icon">🪞</span>
+        <span class="name-en">Eisoptrophobia</span>
+        <h3>ایزوپتروفوبیا</h3>
+        <p>ترس از آینه یا دیدن تصویر خود در آن. برخی افراد تصور می‌کنند ممکن است اتفاقی ترسناک هنگام نگاه کردن به آینه رخ دهد.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🔢</span>
+        <span class="name-en">Triskaidekaphobia</span>
+        <h3>تریسکایدکافوبیا</h3>
+        <p>ترس از عدد ۱۳. در بعضی فرهنگ‌ها این عدد بدشگون دانسته می‌شود و افراد مبتلا از دیدن یا استفاده از آن اجتناب می‌کنند.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🌑</span>
+        <span class="name-en">Sciophobia</span>
+        <h3>اسکیوفوبیا</h3>
+        <p>ترس از سایه‌ها، به‌ویژه در محیط‌های تاریک که ممکن است سایه‌ها باعث ایجاد اضطراب شوند.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">😂</span>
+        <span class="name-en">Gelotophobia</span>
+        <h3>ژلوتوفوبیا</h3>
+        <p>ترس از اینکه دیگران به شما بخندند یا شما را مسخره کنند. این افراد معمولاً از جمع و موقعیت‌های اجتماعی دوری می‌کنند.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🪱</span>
+        <span class="name-en">Scoleciphobia</span>
+        <h3>اسکلکسیفوبیا</h3>
+        <p>ترس یا انزجار شدید از کرم‌ها، لاروها و موجودات خزنده. دیدن حرکت آن‌ها می‌تواند باعث حالت تهوع و اضطراب شود.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🦠</span>
+        <span class="name-en">Mysophobia</span>
+        <h3>میسوفوبیا</h3>
+        <p>ترس شدید از میکروب‌ها، آلودگی و کثیفی. افراد مبتلا معمولاً دست‌های خود را بارها می‌شویند و از لمس اشیای عمومی خودداری می‌کنند.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🐍</span>
+        <span class="name-en">Ophidiophobia</span>
+        <h3>اوفیدیوفوبیا</h3>
+        <p>ترس از مارها که حتی با دیدن عکس یا فیلم آن‌ها نیز می‌تواند باعث وحشت و انزجار شود.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🦷</span>
+        <span class="name-en">Dentophobia</span>
+        <h3>دنتوفوبیا</h3>
+        <p>ترس شدید از دندانپزشک یا درمان‌های دندانپزشکی. صدای تجهیزات، تزریق یا تجربه‌های ناخوشایند گذشته می‌تواند این ترس را تشدید کند.</p>
+      </div>
+
+    <div class="p-card reveal">
+        <span class="icon">🌊</span>
+        <span class="name-en">Thalassophobia</span>
+        <h3>تالاسوفوبیا</h3>
+        <p>ترس شدید از دریاها و آب‌های عمیق، به‌ویژه زمانی که کف آب دیده نمی‌شود یا موجودات ناشناخته در آن تصور می‌شوند.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================== GALLERY ============================== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">گالری بصری</div>
+      <h2>تصویری از دنیای فوبیاها</h2>
+      <p>نگاهی گرافیکی و انتزاعی به الگوها و اشیائی که برای عده‌ای، منبع یک ترس واقعی‌اند.</p>
+    </div>
+    <div class="gallery-grid reveal">
+
+      <div class="g-item" title="الگوی ترایپوفوبیا">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="300" fill="#1b1420"/>
+          <g fill="none" stroke="#ff6fa5" stroke-width="1.4" opacity=".8">
+            <circle cx="30" cy="30" r="12"/><circle cx="70" cy="30" r="12"/><circle cx="110" cy="30" r="12"/><circle cx="150" cy="30" r="12"/><circle cx="190" cy="30" r="12"/><circle cx="230" cy="30" r="12"/><circle cx="270" cy="30" r="12"/>
+            <circle cx="50" cy="65" r="12"/><circle cx="90" cy="65" r="12"/><circle cx="130" cy="65" r="12"/><circle cx="170" cy="65" r="12"/><circle cx="210" cy="65" r="12"/><circle cx="250" cy="65" r="12"/>
+            <circle cx="30" cy="100" r="12"/><circle cx="70" cy="100" r="12"/><circle cx="110" cy="100" r="12"/><circle cx="150" cy="100" r="12"/><circle cx="190" cy="100" r="12"/><circle cx="230" cy="100" r="12"/><circle cx="270" cy="100" r="12"/>
+            <circle cx="50" cy="135" r="12"/><circle cx="90" cy="135" r="12"/><circle cx="130" cy="135" r="12"/><circle cx="170" cy="135" r="12"/><circle cx="210" cy="135" r="12"/><circle cx="250" cy="135" r="12"/>
+            <circle cx="30" cy="170" r="12"/><circle cx="70" cy="170" r="12"/><circle cx="110" cy="170" r="12"/><circle cx="150" cy="170" r="12"/><circle cx="190" cy="170" r="12"/><circle cx="230" cy="170" r="12"/><circle cx="270" cy="170" r="12"/>
+            <circle cx="50" cy="205" r="12"/><circle cx="90" cy="205" r="12"/><circle cx="130" cy="205" r="12"/><circle cx="170" cy="205" r="12"/><circle cx="210" cy="205" r="12"/><circle cx="250" cy="205" r="12"/>
+            <circle cx="30" cy="240" r="12"/><circle cx="70" cy="240" r="12"/><circle cx="110" cy="240" r="12"/><circle cx="150" cy="240" r="12"/><circle cx="190" cy="240" r="12"/><circle cx="230" cy="240" r="12"/><circle cx="270" cy="240" r="12"/>
+            <circle cx="50" cy="275" r="12"/><circle cx="90" cy="275" r="12"/><circle cx="130" cy="275" r="12"/><circle cx="170" cy="275" r="12"/><circle cx="210" cy="275" r="12"/><circle cx="250" cy="275" r="12"/>
+          </g>
+        </svg>
+        <div class="g-label">ترایپوفوبیا — الگوی سوراخ‌ها</div>
+      </div>
+
+      <div class="g-item" title="کوروفوبیا">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="200" fill="#221928"/>
+          <circle cx="100" cy="95" r="55" fill="#2a1f2f" stroke="#ff6fa5" stroke-width="2"/>
+          <circle cx="80" cy="85" r="7" fill="#ffb3d1"/>
+          <circle cx="120" cy="85" r="7" fill="#ffb3d1"/>
+          <path d="M70 118 Q100 148 130 118" stroke="#ff6fa5" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="70" cy="105" r="8" fill="#ff6fa5" opacity=".6"/>
+          <circle cx="130" cy="105" r="8" fill="#ff6fa5" opacity=".6"/>
+          <path d="M100 40 l-6 18 l12 -4z" fill="#ffb3d1"/>
+        </svg>
+        <div class="g-label">کوروفوبیا — نقاب دلقک</div>
+      </div>
+
+      <div class="g-item" title="گلوبوفوبیا">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="200" fill="#1b1420"/>
+          <ellipse cx="70" cy="70" rx="30" ry="38" fill="none" stroke="#ff6fa5" stroke-width="2"/>
+          <ellipse cx="130" cy="110" rx="24" ry="30" fill="none" stroke="#ffb3d1" stroke-width="2"/>
+          <ellipse cx="95" cy="140" rx="20" ry="26" fill="none" stroke="#ff6fa5" stroke-width="2"/>
+          <line x1="70" y1="108" x2="70" y2="140" stroke="#776b7c" stroke-width="1"/>
+          <line x1="130" y1="140" x2="130" y2="165" stroke="#776b7c" stroke-width="1"/>
+        </svg>
+        <div class="g-label">گلوبوفوبیا — بادکنک‌ها</div>
+      </div>
+
+      <div class="g-item" title="پدیوفوبیا">
+        <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="160" fill="#221928"/>
+          <circle cx="90" cy="70" r="34" fill="none" stroke="#ffb3d1" stroke-width="2"/>
+          <circle cx="80" cy="65" r="4" fill="#ff6fa5"/><circle cx="102" cy="65" r="4" fill="#ff6fa5"/>
+          <path d="M78 88 h24" stroke="#ff6fa5" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="210" cy="80" r="34" fill="none" stroke="#ff6fa5" stroke-width="2"/>
+          <circle cx="200" cy="75" r="4" fill="#ffb3d1"/><circle cx="222" cy="75" r="4" fill="#ffb3d1"/>
+          <path d="M198 98 h24" stroke="#ffb3d1" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="g-label">پدیوفوبیا — عروسک‌ها</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FACTS ============================== -->
+<section class="section" id="facts" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">آمار و حقایق</div>
+      <h2>حقایق جالب دربارهٔ فوبیا</h2>
+      <p>چند نکتهٔ علمی و آماری که شاید دربارهٔ فوبیاها نمی‌دانستی.</p>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-card reveal"><b>+۴۰۰</b><p>تعداد فوبیای شناخته‌شده و نام‌گذاری‌شده در منابع علمی جهان تاکنون بیش از ۴۰۰ مورد است.</p></div>
+      <div class="fact-card reveal"><b>آراکنوفوبیا</b><p>ترس از عنکبوت، شایع‌ترین فوبیای خاص در میان جمعیت بزرگسال در بسیاری از کشورهاست.</p></div>
+      <div class="fact-card reveal"><b>٪۹-۷</b><p>حدود ۷ تا ۹ درصد از بزرگسالان در طول زندگی خود دست‌کم یک فوبیای خاص را تجربه می‌کنند.</p></div>
+      <div class="fact-card reveal"><b>قرارگیری تدریجی</b><p>روش «مواجههٔ تدریجی» یا Exposure Therapy مؤثرترین رویکرد درمانی شناخته‌شده برای بیشتر فوبیاهاست.</p></div>
+      <div class="fact-card reveal"><b>کودکی</b><p>بیشتر فوبیاهای خاص در سنین کودکی، معمولاً پیش از ۱۰ سالگی، شکل می‌گیرند.</p></div>
+      <div class="fact-card reveal"><b>نادر و کمیاب</b><p>برخی فوبیاها آن‌قدر کمیاب‌اند که فقط چند مورد گزارش‌شدهٔ رسمی در کل دنیا دارند.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">پرسش‌های پرتکرار</div>
+      <h2>سوالات متداول</h2>
+      <p>پاسخ چند پرسش رایج دربارهٔ فوبیا و نحوهٔ مواجهه با آن.</p>
+    </div>
+    <div class="faq-list reveal">
+
+      <div class="faq-item open">
+        <button class="faq-q"><span>فوبیا دقیقاً چیست و چه تفاوتی با ترس عادی دارد؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>ترس عادی واکنشی متناسب و گذرا به یک خطر واقعی است، اما فوبیا ترسی شدید، غیرمنطقی و پایدار است که حتی در نبود خطر واقعی هم فرد را درگیر می‌کند و می‌تواند در زندگی روزمره اختلال ایجاد کند.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span>چرا برخی افراد فوبیاهای عجیب و نادر پیدا می‌کنند؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>بسیاری از فوبیاهای نادر ریشه در یک تجربهٔ منفی شخصی، یادگیری از خانواده، یا حتی واکنش‌های ناخودآگاه تکاملی مغز نسبت به الگوهای خاص دارند که به‌اشتباه به‌عنوان تهدید تفسیر می‌شوند.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span>آیا فوبیا قابل درمان است؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>بله. روش‌هایی مانند رفتاردرمانی شناختی و مواجههٔ تدریجی با محرک ترس، در اکثر موارد به‌طور قابل‌توجهی به کاهش یا کنترل فوبیا کمک می‌کنند.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span>آیا ترایپوفوبیا یک اختلال روانی رسمی است؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>ترایپوفوبیا هنوز به‌طور رسمی در راهنماهای تشخیصی روان‌پزشکی به‌عنوان یک اختلال مستقل ثبت نشده، اما پژوهش‌های زیادی حس انزجار و ناراحتی واقعی ناشی از آن را تأیید کرده‌اند.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span>چه زمانی باید برای فوبیا به متخصص مراجعه کرد؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>اگر ترس از یک شیء یا موقعیت خاص باعث اجتناب مداوم، اضطراب شدید یا اختلال در فعالیت‌های روزمره شود، مراجعه به روان‌شناس یا روان‌پزشک توصیه می‌شود.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="section" id="contact" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="contact-wrap reveal">
+      <div class="contact-info">
+        <div class="eyebrow">در تماس باشیم</div>
+        <h3>سوالی داری یا فوبیای عجیبی می‌شناسی؟</h3>
+        <p>اگر دربارهٔ محتوای سایت پیشنهادی داری یا با فوبیایی عجیب‌تر از این‌ها آشنایی، برایمان بنویس.</p>
+        <ul class="contact-list">
+          <li><span class="ic">✉</span> info@vahmnameh.example</li>
+          <li><span class="ic">☎</span> ۰۲۱-۰۰۰۰۰۰۰</li>
+          <li><span class="ic">◎</span> تهران، ایران</li>
+        </ul>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="fname">نام</label><input id="fname" name="fname" type="text" placeholder="نام شما" required></div>
+          <div class="field"><label for="femail">ایمیل</label><input id="femail" name="femail" type="email" placeholder="you@example.com" required></div>
+          <div class="field full"><label for="fsubject">موضوع</label><input id="fsubject" name="fsubject" type="text" placeholder="موضوع پیام"></div>
+          <div class="field full"><label for="fmessage">پیام</label><textarea id="fmessage" name="fmessage" placeholder="پیام خود را بنویسید..." required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:20px;">ارسال پیام</button>
+        <p class="form-msg" id="formMsg">پیام شما با موفقیت ثبت شد. ممنون که با ما در ارتباط بودی! 🩷</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="brand" style="margin-bottom:14px;">
+          <svg class="brand-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1b1420" stroke="#ffb3d1" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="#ffb3d1"/><circle cx="50" cy="50" r="8" fill="#0b0910"/></svg>
+          وهم‌نامه
+        </a>
+        <p style="max-width:280px; font-size:.88rem;">دانشنامه‌ای برای کشف فوبیاهای عجیب و کمتر شناخته‌شدهٔ دنیا.</p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام">◐</a>
+          <a href="#" aria-label="تلگرام">✈</a>
+          <a href="#" aria-label="توییتر">✕</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>بخش‌ها</h4>
+          <a href="#intro">فوبیا چیست؟</a>
+          <a href="#types">فوبیاهای عجیب</a>
+          <a href="#gallery">گالری</a>
+        </div>
+        <div class="footer-col">
+          <h4>بیشتر</h4>
+          <a href="#facts">حقایق</a>
+          <a href="#faq">سوالات متداول</a>
+          <a href="#contact">تماس با ما</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ۱۴۰۴ وهم‌نامه. تمامی حقوق محفوظ است.</p>
+      <p>ساخته‌شده با 🩷 برای علاقه‌مندان به روان‌شناسی</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Sticky nav background
+  var nav = document.getElementById('siteNav');
+  var onScroll = function(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // Mobile menu
+  var burger = document.getElementById('navBurger');
+  var links = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    burger.classList.toggle('open');
+    links.classList.toggle('open');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      burger.classList.remove('open');
+      links.classList.remove('open');
+    });
+  });
+
+  // Touch-friendly card activation
+  document.querySelectorAll('.p-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      var wasActive = card.classList.contains('active');
+      document.querySelectorAll('.p-card.active').forEach(function(c){ c.classList.remove('active'); });
+      if(!wasActive){ card.classList.add('active'); }
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i){ i.classList.remove('open'); });
+      if(!isOpen){ item.classList.add('open'); }
+    });
+  });
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  // Contact form (client-side only)
+  var form = document.getElementById('contactForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    msg.classList.add('show');
+    form.reset();
+    setTimeout(function(){ msg.classList.remove('show'); }, 4500);
+  });
+
+})();
+</script>
+</body>
+</html>
